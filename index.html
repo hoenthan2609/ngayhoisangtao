@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập: Thành Ngữ - Tiếng Việt 6</title>
+    <style>
+        :root {
+            --bg-color: #FFF9C4;
+            --header-color: #1A237E;
+            --accent-color: #D81B60;
+            --white: #ffffff;
+            --correct-border: #2E7D32;
+            --wrong-border: #C62828;
+            --text-color: #333;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            margin: 0; padding: 20px;
+            display: flex; justify-content: center;
+        }
+
+        .container {
+            max-width: 850px; width: 100%;
+            background: var(--white); padding: 30px;
+            border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center; border-bottom: 3px dashed var(--accent-color);
+            margin-bottom: 25px; padding-bottom: 10px;
+        }
+
+        h1 { color: var(--header-color); margin: 0; font-size: 1.8rem; }
+
+        .student-info {
+            display: grid; grid-template-columns: 2fr 1fr; gap: 15px;
+            margin-bottom: 30px; padding: 15px;
+            background-color: #f0f4ff; border-radius: 12px; border: 1px solid #d1d9ff;
+        }
+
+        .info-group { display: flex; flex-direction: column; gap: 5px; }
+        .info-group.full-width { grid-column: span 2; }
+        .info-group label { font-weight: bold; color: var(--header-color); font-size: 0.9rem; }
+        .info-group input { padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; outline: none; }
+
+        .section-title {
+            background: var(--header-color); color: white;
+            padding: 8px 15px; border-radius: 8px;
+            margin: 20px 0 15px 0; display: inline-block; font-weight: bold;
+        }
+
+        .question-card {
+            background: #fafafa; border: 2px solid #eee; border-radius: 15px;
+            padding: 20px; margin-bottom: 20px; transition: all 0.3s ease;
+        }
+
+        .question-title { font-weight: bold; color: var(--header-color); margin-bottom: 12px; display: block; line-height: 1.4; }
+
+        .options-list { list-style: none; padding: 0; }
+        .options-list li { margin-bottom: 8px; }
+        .option-label { cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 5px; border-radius: 5px; }
+
+        .matching-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 15px; }
+        .matching-item select { padding: 8px; border-radius: 8px; border: 1px solid #ccc; flex: 1; font-family: inherit; }
+
+        .fill-item { margin-bottom: 15px; line-height: 2; }
+        .input-inline { border: none; border-bottom: 2px solid var(--header-color); background: transparent; padding: 2px 5px; width: 180px; text-align: center; font-weight: bold; color: var(--accent-color); font-family: inherit; font-size: 1rem; }
+
+        textarea { width: 100%; height: 80px; padding: 12px; border-radius: 10px; border: 1px solid #ccc; box-sizing: border-box; font-family: inherit; font-size: 1rem; resize: vertical; }
+
+        .button-group { display: flex; gap: 15px; justify-content: center; margin: 40px 0; }
+        .btn { padding: 14px 40px; border: none; border-radius: 50px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: 0.2s; }
+        .btn-submit { background-color: var(--accent-color); color: white; }
+        .btn-reset { background-color: #757575; color: white; }
+
+        #result-area { display: none; margin-top: 30px; padding: 25px; border-radius: 15px; text-align: center; background: #fff; border: 4px double var(--header-color); }
+        .correct { border: 3px solid var(--correct-border) !important; background-color: #e8f5e9 !important; }
+        .incorrect { border: 3px solid var(--wrong-border) !important; background-color: #ffebee !important; }
+        .answer-hint { color: var(--correct-border); font-size: 0.95rem; margin-top: 10px; display: none; font-weight: bold; background: #f1f8f1; padding: 8px; border-radius: 8px; border-left: 4px solid var(--correct-border); }
+
+        @media (max-width: 650px) {
+            .student-info { grid-template-columns: 1fr; }
+            .info-group.full-width { grid-column: span 1; }
+            .matching-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .input-inline { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>PHIẾU HỌC TẬP TƯƠNG TÁC</h1>
+        <p><b>Chủ đề: Thành ngữ (Tiếng Việt 6)</b></p>
+    </header>
+
+    <form id="worksheet">
+        <div class="student-info">
+            <div class="info-group"><label>Trường:</label><input type="text" id="school" placeholder="Tên trường..."></div>
+            <div class="info-group"><label>Lớp:</label><input type="text" id="class" placeholder="VD: 6A..."></div>
+            <div class="info-group full-width"><label>Họ và tên:</label><input type="text" id="name" placeholder="Nhập đầy đủ họ tên học sinh..."></div>
+        </div>
+
+        <div class="section-title">I. Câu hỏi lí thuyết về thành ngữ</div>
+        
+        <div class="question-card" id="q1-container">
+            <span class="question-title">Câu 1: Thành ngữ là:</span>
+            <ul class="options-list">
+                <li><label class="option-label"><input type="radio" name="q1" value="A"> A. Cụm từ cố định, biểu thị một ý nghĩa hoàn chỉnh, thường có tính hình ảnh.</label></li>
+                <li><label class="option-label"><input type="radio" name="q1" value="B"> B. Câu nói dài, có vần điệu như ca dao.</label></li>
+                <li><label class="option-label"><input type="radio" name="q1" value="C"> C. Một loại từ láy đặc biệt.</label></li>
+                <li><label class="option-label"><input type="radio" name="q1" value="D"> D. Một kiểu so sánh được cấu tạo sẵn.</label></li>
+            </ul>
+            <div class="answer-hint" id="hint-q1">Đáp án: A</div>
+        </div>
+
+        <div class="question-card" id="q2-container">
+            <span class="question-title">Câu 2: Thành ngữ có đặc điểm nào sau đây?</span>
+            <ul class="options-list">
+                <li><label class="option-label"><input type="radio" name="q2" value="A"> A. Có thể thay đổi trật tự các từ tùy ý.</label></li>
+                <li><label class="option-label"><input type="radio" name="q2" value="B"> B. Nghĩa của thành ngữ thường mang tính khái quát, gợi hình hoặc gợi cảm.</label></li>
+                <li><label class="option-label"><input type="radio" name="q2" value="C"> C. Tạo nên bằng cách ghép ngẫu nhiên hai từ.</label></li>
+                <li><label class="option-label"><input type="radio" name="q2" value="D"> D. Chỉ có nghĩa đen, không có nghĩa bóng.</label></li>
+            </ul>
+            <div class="answer-hint" id="hint-q2">Đáp án: B</div>
+        </div>
+
+        <div class="question-card" id="q3-container">
+            <span class="question-title">Câu 3: Trong các thành ngữ sau, thành ngữ nào chứa biện pháp tu từ hoán dụ?</span>
+            <ul class="options-list">
+                <li><label class="option-label"><input type="radio" name="q3" value="A"> A. Một nắng hai sương</label></li>
+                <li><label class="option-label"><input type="radio" name="q3" value="B"> B. Chân lấm tay bùn</label></li>
+                <li><label class="option-label"><input type="radio" name="q3" value="C"> C. Tối lửa tắt đèn</label></li>
+                <li><label class="option-label"><input type="radio" name="q3" value="D"> D. Cả A và B</label></li>
+            </ul>
+            <div class="answer-hint" id="hint-q3">Đáp án: D (Vì hình ảnh chân-tay, nắng-sương là bộ phận/dấu hiệu chỉ sự vất vả)</div>
+        </div>
+
+        <div class="section-title">II. Câu hỏi dạng nối</div>
+        <div class="question-card" id="q4-container">
+            <span class="question-title">Câu 4: Nối thành ngữ với nghĩa tương ứng:</span>
+            <div class="matching-item">
+                <span>1. Chân lấm tay bùn</span>
+                <select id="m1">
+                    <option value="">-- Nghĩa --</option>
+                    <option value="a">a. Chia sẻ, giúp đỡ nhau lúc khó khăn</option>
+                    <option value="b">b. Người nông dân lam lũ, vất vả</option>
+                    <option value="c">c. Làm việc cực nhọc ngoài trời từ sáng tới tối</option>
+                </select>
+            </div>
+            <div class="matching-item">
+                <span>2. Một nắng hai sương</span>
+                <select id="m2">
+                    <option value="">-- Nghĩa --</option>
+                    <option value="a">a. Chia sẻ, giúp đỡ nhau lúc khó khăn</option>
+                    <option value="b">b. Người nông dân lam lũ, vất vả</option>
+                    <option value="c">c. Làm việc cực nhọc ngoài trời từ sáng tới tối</option>
+                </select>
+            </div>
+            <div class="matching-item">
+                <span>3. Nhường cơm sẻ áo</span>
+                <select id="m3">
+                    <option value="">-- Nghĩa --</option>
+                    <option value="a">a. Chia sẻ, giúp đỡ nhau lúc khó khăn</option>
+                    <option value="b">b. Người nông dân lam lũ, vất vả</option>
+                    <option value="c">c. Làm việc cực nhọc ngoài trời từ sáng tới tối</option>
+                </select>
+            </div>
+            <div class="answer-hint" id="hint-q4">Đáp án: 1-b, 2-c, 3-a</div>
+        </div>
+
+        <div class="section-title">III. Câu hỏi điền khuyết</div>
+        <div class="question-card" id="q5-container">
+            <span class="question-title">Câu 5: Điền thành ngữ phù hợp vào chỗ trống:</span>
+            <div class="fill-item">
+                a. Mẹ tôi quanh năm <input type="text" class="input-inline" id="f1" placeholder="..."> để nuôi chúng tôi ăn học.
+            </div>
+            <div class="fill-item">
+                b. Trong lúc khó khăn nhất, bác Tư vẫn <input type="text" class="input-inline" id="f2" placeholder="..."> giúp đỡ người khác.
+            </div>
+            <div class="fill-item">
+                c. Nắng cháy da, bác thợ hồ vẫn <input type="text" class="input-inline" id="f3" placeholder="..."> trên công trường.
+            </div>
+            <div class="answer-hint" id="hint-q5">Gợi ý: a. chân lấm tay bùn | b. nhường cơm sẻ áo | c. một nắng hai sương</div>
+        </div>
+
+        <div class="section-title">IV. Câu hỏi chọn đáp án đúng</div>
+        
+        <div class="question-card" id="q6-container">
+            <span class="question-title">Câu 6: Thành ngữ “chân lấm tay bùn” thuộc kiểu hoán dụ:</span>
+            <ul class="options-list">
+                <li><label class="option-label"><input type="radio" name="q6" value="A"> A. Lấy bộ phận gọi toàn thể</label></li>
+                <li><label class="option-label"><input type="radio" name="q6" value="B"> B. Lấy dấu hiệu gọi sự vật</label></li>
+                <li><label class="option-label"><input type="radio" name="q6" value="C"> C. Lấy cái cụ thể gọi cái trừu tượng</label></li>
+                <li><label class="option-label"><input type="radio" name="q6" value="D"> D. Lấy vật chứa đựng gọi vật bị chứa đựng</label></li>
+            </ul>
+            <div class="answer-hint" id="hint-q6">Đáp án: A</div>
+        </div>
+
+        <div class="question-card" id="q7-container">
+            <span class="question-title">Câu 7: Nghĩa của thành ngữ “một nắng hai sương” là:</span>
+            <ul class="options-list">
+                <li><label class="option-label"><input type="radio" name="q7" value="A"> A. Tình cảm gắn bó bền chặt</label></li>
+                <li><label class="option-label"><input type="radio" name="q7" value="B"> B. Chăm chỉ học tập</label></li>
+                <li><label class="option-label"><input type="radio" name="q7" value="C"> C. Cực nhọc làm việc ngoài trời, chịu đựng gian khổ</label></li>
+                <li><label class="option-label"><input type="radio" name="q7" value="D"> D. Giúp đỡ nhau lúc khó khăn</label></li>
+            </ul>
+            <div class="answer-hint" id="hint-q7">Đáp án: C</div>
+        </div>
+
+        <div class="question-card" id="q8-container">
+            <span class="question-title">Câu 8: Thành ngữ nào sau đây diễn tả tình yêu thương và sự san sẻ?</span>
+            <ul class="options-list">
+                <li><label class="option-label"><input type="radio" name="q8" value="A"> A. Một nắng hai sương</label></li>
+                <li><label class="option-label"><input type="radio" name="q8" value="B"> B. Chân lấm tay bùn</label></li>
+                <li><label class="option-label"><input type="radio" name="q8" value="C"> C. Nhường cơm sẻ áo</label></li>
+                <li><label class="option-label"><input type="radio" name="q8" value="D"> D. Bán mặt cho đất, bán lưng cho trời</label></li>
+            </ul>
+            <div class="answer-hint" id="hint-q8">Đáp án: C</div>
+        </div>
+
+        <div class="section-title">V. Câu hỏi giải thích nghĩa thành ngữ</div>
+        <div class="question-card" id="q9-container">
+            <span class="question-title">Câu 9: Giải thích nghĩa thành ngữ “nhường cơm sẻ áo”.</span>
+            <textarea id="q9-text" placeholder="Nhập câu trả lời..."></textarea>
+            <div class="answer-hint" id="hint-q9">Gợi ý: Dùng hình ảnh cụ thể để nói về sự sẻ chia, giúp đỡ chân thành lúc khó khăn.</div>
+        </div>
+
+        <div class="question-card" id="q10-container">
+            <span class="question-title">Câu 10: Thành ngữ “chân lấm tay bùn” gợi lên hình ảnh và ý nghĩa gì?</span>
+            <textarea id="q10-text" placeholder="Nhập câu trả lời..."></textarea>
+            <div class="answer-hint" id="hint-q10">Gợi ý: Hình ảnh người lao động (nông dân) vất vả, cực nhọc trên ruộng đồng.</div>
+        </div>
+
+        <div class="section-title">VI. Câu hỏi vận dụng</div>
+        <div class="question-card" id="q11-container">
+            <span class="question-title">Câu 11: Hãy viết một câu văn sử dụng một trong các thành ngữ đã học.</span>
+            <textarea id="q11-text" placeholder="Viết câu văn của em vào đây..."></textarea>
+            <div class="answer-hint" id="hint-q11">Gợi ý: Nhớ kiểm tra câu văn đủ thành phần và đúng ngữ cảnh thành ngữ.</div>
+        </div>
+
+        <div class="button-group">
+            <button type="button" class="btn btn-submit" onclick="grade()">CHẤM ĐIỂM</button>
+            <button type="button" class="btn btn-reset" onclick="resetForm()">LÀM LẠI</button>
+        </div>
+    </form>
+
+    <div id="result-area">
+        <div id="score-text" style="font-size: 1.8rem; font-weight: bold; color: var(--header-color);"></div>
+        <div id="comment-text" style="font-size: 1.3rem; margin-top: 10px; font-weight: bold; color: var(--accent-color);"></div>
+    </div>
+</div>
+
+<script>
+    function showMsg(msg) {
+        const div = document.createElement('div');
+        div.style.cssText = "position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#D81B60;color:white;padding:15px 30px;border-radius:10px;z-index:9999;font-weight:bold;box-shadow:0 5px 15px rgba(0,0,0,0.2)";
+        div.innerText = msg;
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 3000);
+    }
+
+    function grade() {
+        const name = document.getElementById('name').value.trim();
+        if (!name) { showMsg("Em hãy nhập tên trước khi chấm điểm nhé!"); return; }
+
+        let score = 0;
+        document.querySelectorAll('.question-card').forEach(el => el.classList.remove('correct', 'incorrect'));
+        document.querySelectorAll('.answer-hint').forEach(el => el.style.display = 'none');
+
+        const checkRadio = (name, correctVal, baseId, pts) => {
+            const el = document.querySelector(`input[name="${name}"]:checked`);
+            const container = document.getElementById(baseId + '-container');
+            if (el && el.value === correctVal) { 
+                score += pts; 
+                container.classList.add('correct'); 
+            } else { 
+                container.classList.add('incorrect'); 
+                document.getElementById('hint-' + baseId).style.display = 'block';
+            }
+        };
+
+        // Trắc nghiệm
+        checkRadio('q1', 'A', 'q1', 0.8);
+        checkRadio('q2', 'B', 'q2', 0.8);
+        checkRadio('q3', 'D', 'q3', 0.8);
+        checkRadio('q6', 'A', 'q6', 0.8);
+        checkRadio('q7', 'C', 'q7', 0.8);
+        checkRadio('q8', 'C', 'q8', 0.8);
+
+        // Nối
+        const m1=document.getElementById('m1').value, m2=document.getElementById('m2').value, m3=document.getElementById('m3').value;
+        if (m1==='b' && m2==='c' && m3==='a') { score += 1.2; document.getElementById('q4-container').classList.add('correct'); }
+        else { document.getElementById('q4-container').classList.add('incorrect'); document.getElementById('hint-q4').style.display='block'; }
+
+        // Điền khuyết
+        const f1=document.getElementById('f1').value.toLowerCase().trim(), f2=document.getElementById('f2').value.toLowerCase().trim(), f3=document.getElementById('f3').value.toLowerCase().trim();
+        if (f1.includes('chân lấm') && f2.includes('nhường cơm') && f3.includes('một nắng')) { 
+            score += 1.2; document.getElementById('q5-container').classList.add('correct'); 
+        } else { 
+            document.getElementById('q5-container').classList.add('incorrect'); document.getElementById('hint-q5').style.display='block'; 
+        }
+
+        // Tự luận
+        const checkArea = (id, keywords, pts) => {
+            const val = document.getElementById(id + '-text').value.toLowerCase().trim();
+            const container = document.getElementById(id + '-container');
+            let match = false;
+            keywords.forEach(k => { if (val.includes(k)) match = true; });
+            if (match && val.length >= 8) { score += pts; container.classList.add('correct'); }
+            else { container.classList.add('incorrect'); document.getElementById('hint-' + id).style.display = 'block'; }
+        };
+
+        checkArea('q9', ['chia sẻ', 'giúp đỡ', 'khó khăn'], 1.0);
+        checkArea('q10', ['nông dân', 'vất vả', 'nghị lực'], 1.0);
+        checkArea('q11', ['chân lấm', 'nhường cơm', 'một nắng'], 0.8);
+
+        const finalScore = Math.min(10, Math.round(score * 10) / 10);
+        const resultArea = document.getElementById('result-area');
+        resultArea.style.display = 'block';
+        document.getElementById('score-text').innerHTML = `Học sinh: ${name}<br>Điểm số: ${finalScore}/10`;
+        document.getElementById('comment-text').innerText = finalScore >= 8 ? "Xuất sắc! 🌟" : finalScore >= 5 ? "Tốt! 👍" : "Cố gắng hơn nhé! 💪";
+        resultArea.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetForm() {
+        if (confirm("Em có chắc chắn muốn làm lại không?")) {
+            document.getElementById('worksheet').reset();
+            document.querySelectorAll('.question-card').forEach(el => el.classList.remove('correct', 'incorrect'));
+            document.querySelectorAll('.answer-hint').forEach(el => el.style.display = 'none');
+            document.getElementById('result-area').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+</script>
+</body>
+</html>
